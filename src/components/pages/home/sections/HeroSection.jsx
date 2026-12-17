@@ -86,6 +86,9 @@ export default function HeroSection() {
                     >
                         <img
                             src={UNITY_LOGO}
+                            fetchPriority="high"
+                            loading="eager"
+                            decoding="async"
                             alt="Unity Engineering"
                             className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-105"
                         />
@@ -139,6 +142,7 @@ export default function HeroSection() {
                 {/* Desktop Background Image */}
                 <img
                     src={HERO_BACKGROUND}
+                    fetchPriority="high"
                     alt=""
                     aria-hidden="true"
                     className="absolute inset-0 hidden h-full w-full object-cover lg:block"
@@ -194,6 +198,8 @@ export default function HeroSection() {
                 <img
                     src={REACTOR_IMAGE}
                     alt="Stainless steel industrial process reactor"
+                    loading="eager"
+                    fetchPriority="high"
                     className="pointer-events-none absolute bottom-5 right-[-10%] z-10 w-[105%] max-w-none object-contain object-bottom sm:bottom-0 sm:right-[-5%] sm:w-[80%] sm:max-w-[850px] lg:right-[-3%] lg:w-[58%]"
                 />
             </main>
