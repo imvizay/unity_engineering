@@ -1,10 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>unity_engineering</title>
+
+    <!-- Preload main hero reactor image -->
+    <link rel="preload" as="image" href="/images/hero/Stainless_Steel_Reactor_Dome_with_Blue_Motor.png" fetchpriority="high" />
+
+    <!-- Preload desktop hero background only -->
+    <link rel="preload" as="image" href="/images/hero/Brushed_Metal_Arc_Gradient.png" media="(min-width: 1024px)" fetchpriority="high" />
+
+    <!-- Preload navbar logo -->
+    <link rel="preload" as="image" href="/logo/UnityEngineeringLogo.png" />
+    
   </head>
   <body>
     <div id="root"></div>
