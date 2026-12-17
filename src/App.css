@@ -1,0 +1,422 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap');
+
+@font-face {
+  font-family: "Manrope";
+  src: url("./assets/fonts/manrope/Manrope-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("./assets/fonts/manrope/HelveticaNeueHeavy.otf") format("opentype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+
+  --ue-orange: #FF5700;
+  /* Anodized metallic orange */
+  --ue-steel-blue: #1B365D;
+  /* Brushed steel blue */
+  --ue-sky-blue: #EAF0F6;
+  /* Frosted pearl / sky-blue tint */
+  --ue-warm-white: #F7F7F4;
+  /* Warm metallic off-white */
+  --ue-aluminium: #FFFFFF;
+  /* Brushed aluminium / white metallic */
+  --ue-gunmetal: #2B303A;
+  /* Dark metallic slate / gunmetal */
+
+  /* ------------------------------------------------------------------------
+     2. Brand usage proportions
+     ------------------------------------------------------------------------ */
+  --brand-ratio-warm-white: 65%;
+  --brand-ratio-steel-blue: 20%;
+  --brand-ratio-aluminium: 10%;
+  --brand-ratio-orange: 5%;
+
+  /* ------------------------------------------------------------------------
+     3. Semantic backgrounds
+     ------------------------------------------------------------------------ */
+  --color-background: var(--ue-warm-white);
+  --color-background-primary: var(--ue-warm-white);
+  --color-background-secondary: var(--ue-sky-blue);
+  --color-background-surface: var(--ue-aluminium);
+  --color-background-muted: #F0F2F3;
+
+  --color-background-dark: var(--ue-steel-blue);
+  --color-background-dark-secondary: var(--ue-gunmetal);
+  --color-background-dark-surface: #243F64;
+
+  --color-background-accent: var(--ue-orange);
+  --color-background-accent-hover: #E94F00;
+  --color-background-accent-active: #CC4600;
+
+  /* ------------------------------------------------------------------------
+     4. Typography colours
+     ------------------------------------------------------------------------ */
+  --color-heading: var(--ue-steel-blue);
+  --color-heading-dark: var(--ue-warm-white);
+  --color-text: var(--ue-gunmetal);
+  --color-text-secondary: #596474;
+  --color-text-muted: #778391;
+  --color-text-on-dark: var(--ue-warm-white);
+  --color-text-on-orange: var(--ue-aluminium);
+  --color-text-accent: var(--ue-orange);
+  --color-link: var(--ue-steel-blue);
+  --color-link-hover: var(--ue-orange);
+
+  /* ------------------------------------------------------------------------
+     5. Headings
+     Use a confident contemporary sans-serif, not a decorative display face.
+     ------------------------------------------------------------------------ */
+  --font-heading: "Manrope", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
+  --font-weight-label: 600;
+
+  --font-size-display: clamp(3rem, 6.5vw, 6.5rem);
+  --font-size-h1: clamp(2.75rem, 5.2vw, 5.25rem);
+  --font-size-h2: clamp(2.125rem, 3.8vw, 3.75rem);
+  --font-size-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --font-size-h4: 1.25rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-caption: 0.75rem;
+  --font-size-eyebrow: 0.6875rem;
+
+  --line-height-heading: 1.04;
+  --line-height-body: 1.65;
+  --letter-spacing-heading: -0.045em;
+  --letter-spacing-body: -0.015em;
+  --letter-spacing-eyebrow: 0.18em;
+
+  --heading-color: var(--color-heading);
+  --heading-font: var(--font-heading);
+  --heading-weight: var(--font-weight-heading);
+  --heading-line-height: var(--line-height-heading);
+  --heading-letter-spacing: var(--letter-spacing-heading);
+
+  --body-color: var(--color-text);
+  --body-font: var(--font-body);
+  --body-line-height: var(--line-height-body);
+
+  --eyebrow-color: var(--ue-steel-blue);
+  --eyebrow-font: var(--font-label);
+  --eyebrow-size: var(--font-size-eyebrow);
+  --eyebrow-weight: 600;
+  --eyebrow-tracking: var(--letter-spacing-eyebrow);
+
+  /* ------------------------------------------------------------------------
+     6. Buttons
+     Primary CTA: Unity Orange with white label.
+     Secondary CTA: white surface with steel-blue text and border.
+     ------------------------------------------------------------------------ */
+  --button-primary-bg: var(--ue-orange);
+  --button-primary-bg-hover: #E94F00;
+  --button-primary-bg-active: #CC4600;
+  --button-primary-text: var(--ue-aluminium);
+  --button-primary-border: var(--ue-orange);
+
+  --button-secondary-bg: var(--ue-aluminium);
+  --button-secondary-bg-hover: var(--ue-sky-blue);
+  --button-secondary-text: var(--ue-steel-blue);
+  --button-secondary-border: #C9D3DE;
+
+  --button-dark-bg: var(--ue-steel-blue);
+  --button-dark-bg-hover: #244675;
+  --button-dark-text: var(--ue-aluminium);
+  --button-dark-border: var(--ue-steel-blue);
+
+  --button-height: 3.25rem;
+  --button-padding-x: 1.5rem;
+  --button-radius: 0rem;
+  --button-font: var(--font-label);
+  --button-font-size: 0.875rem;
+  --button-font-weight: 600;
+  --button-letter-spacing: -0.01em;
+  --button-transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, box-shadow 180ms ease;
+
+  /* ------------------------------------------------------------------------
+     7. Metallic finishes and gradients
+     Gradients are supporting finishes. Keep the actual brand hex tokens
+     intact for flat fills, text, borders and accessibility contrast.
+     ------------------------------------------------------------------------ */
+  --finish-anodized-orange:
+    linear-gradient(135deg, #FF8A43 0%, #FF5700 52%, #D94800 100%);
+
+  --finish-brushed-steel-blue:
+    linear-gradient(135deg, #294B76 0%, #1B365D 52%, #142A49 100%);
+
+  --finish-frosted-sky:
+    linear-gradient(145deg, #F7FAFD 0%, #EAF0F6 100%);
+
+  --finish-warm-metallic:
+    linear-gradient(145deg, #FFFFFF 0%, #F7F7F4 58%, #ECECE7 100%);
+
+  --finish-brushed-aluminium:
+    linear-gradient(135deg, #FFFFFF 0%, #E9EDF0 28%, #FFFFFF 54%, #DCE2E7 78%, #FFFFFF 100%);
+
+  --finish-gunmetal:
+    linear-gradient(135deg, #454B56 0%, #2B303A 55%, #20242C 100%);
+
+  /* ------------------------------------------------------------------------
+     8. Borders, dividers and shadows
+     ------------------------------------------------------------------------ */
+  --color-border: #D9E0E7;
+  --color-border-subtle: rgba(27, 54, 93, 0.10);
+  --color-border-strong: rgba(27, 54, 93, 0.24);
+  --color-border-accent: var(--ue-orange);
+  --color-divider: #D5DDE5;
+
+  --shadow-card: 0 12px 32px rgba(27, 54, 93, 0.09);
+  --shadow-card-hover: 0 18px 42px rgba(27, 54, 93, 0.15);
+  --shadow-button: 0 7px 18px rgba(255, 87, 0, 0.20);
+  --shadow-nav: 0 4px 24px rgba(27, 54, 93, 0.06);
+
+  /* ------------------------------------------------------------------------
+     9. Layout, cards and motion
+     ------------------------------------------------------------------------ */
+  --content-width: 90rem;
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-space-y: clamp(4.5rem, 8vw, 8rem);
+  --grid-gap: clamp(1rem, 2vw, 2rem);
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-medium: 320ms;
+  --duration-slow: 650ms;
+}
+
+/* ==========================================================================
+   Base defaults
+   ========================================================================== */
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  background: var(--color-background);
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--body-color);
+  font-family: var(--body-font);
+  font-size: var(--font-size-body);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--letter-spacing-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-line-height);
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+p {
+  margin: 0;
+  color: var(--body-color);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Reusable semantic classes
+   ========================================================================== */
+
+.section-primary {
+  background: var(--color-background-primary);
+  color: var(--color-text);
+}
+
+.section-soft {
+  background: var(--color-background-secondary);
+  color: var(--color-text);
+}
+
+.section-dark {
+  background: var(--color-background-dark);
+  color: var(--color-text-on-dark);
+}
+
+.section-gunmetal {
+  background: var(--color-background-dark-secondary);
+  color: var(--color-text-on-dark);
+}
+
+.eyebrow {
+  color: var(--eyebrow-color);
+  font-family: var(--eyebrow-font);
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  letter-spacing: var(--eyebrow-tracking);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading-display {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.heading-section {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-heading);
+  line-height: 1.05;
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.button-primary {
+  display: inline-flex;
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 var(--button-padding-x);
+  border: 1px solid var(--button-primary-border);
+  border-radius: var(--button-radius);
+  background: var(--button-primary-bg);
+  box-shadow: var(--shadow-button);
+  color: var(--button-primary-text);
+  font-family: var(--button-font);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  transition: var(--button-transition);
+}
+
+.button-primary:hover {
+  border-color: var(--button-primary-bg-hover);
+  background: var(--button-primary-bg-hover);
+}
+
+.button-primary:active {
+  background: var(--button-primary-bg-active);
+}
+
+.button-secondary {
+  display: inline-flex;
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 var(--button-padding-x);
+  border: 1px solid var(--button-secondary-border);
+  border-radius: var(--button-radius);
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  font-family: var(--button-font);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  letter-spacing: var(--button-letter-spacing);
+  transition: var(--button-transition);
+}
+
+.button-secondary:hover {
+  border-color: var(--ue-steel-blue);
+  background: var(--button-secondary-bg-hover);
+}
+
+.button-dark {
+  display: inline-flex;
+  min-height: var(--button-height);
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 var(--button-padding-x);
+  border: 1px solid var(--button-dark-border);
+  border-radius: var(--button-radius);
+  background: var(--button-dark-bg);
+  color: var(--button-dark-text);
+  font-family: var(--button-font);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  transition: var(--button-transition);
+}
+
+.button-dark:hover {
+  background: var(--button-dark-bg-hover);
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: var(--color-divider);
+}
+
+.card-metallic {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-medium) var(--ease-standard),
+    transform var(--duration-medium) var(--ease-standard);
+}
+
+.card-metallic:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile token adjustments. */
+@media (max-width: 640px) {
+  :root {
+    --font-size-display: clamp(2.5rem, 12vw, 4rem);
+    --font-size-h1: clamp(2.35rem, 10vw, 3.5rem);
+    --font-size-h2: clamp(1.9rem, 8vw, 2.75rem);
+    --page-gutter: 1.25rem;
+    --section-space-y: 4rem;
+    --button-height: 3rem;
+    --button-padding-x: 1.125rem;
+  }
+}
